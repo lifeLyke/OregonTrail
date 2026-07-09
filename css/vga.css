@@ -1,0 +1,211 @@
+/* 1990 MECC VGA aesthetic: 16-color palette, chunky monospace, hard edges. */
+
+:root {
+  --vga-black: #000000;
+  --vga-blue: #0000aa;
+  --vga-green: #00aa00;
+  --vga-cyan: #00aaaa;
+  --vga-red: #aa0000;
+  --vga-brown: #aa5500;
+  --vga-lgray: #aaaaaa;
+  --vga-dgray: #555555;
+  --vga-lblue: #5555ff;
+  --vga-lgreen: #55ff55;
+  --vga-lcyan: #55ffff;
+  --vga-lred: #ff5555;
+  --vga-yellow: #ffff55;
+  --vga-white: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--vga-black);
+  color: var(--vga-lgray);
+  font-family: "Courier New", ui-monospace, monospace;
+  font-weight: bold;
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+#app {
+  max-width: 640px;
+  margin: 0 auto;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  gap: 8px;
+}
+.hidden { display: none !important; }
+
+.vga-frame {
+  border: 4px double var(--vga-lgray);
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+h1 {
+  color: var(--vga-white);
+  text-align: center;
+  font-size: 1.7rem;
+  letter-spacing: 3px;
+  text-shadow: 3px 3px 0 var(--vga-blue);
+}
+h2 { color: var(--vga-white); font-size: 1.1rem; }
+.subtitle, .hint, .footnote { color: var(--vga-dgray); font-size: 0.85rem; }
+.subtitle, .footnote { text-align: center; }
+.center { text-align: center; }
+
+canvas {
+  width: 100%;
+  image-rendering: pixelated;
+  border: 2px solid var(--vga-dgray);
+  background: var(--vga-black);
+  touch-action: manipulation;
+}
+
+.menu { display: flex; flex-direction: column; gap: 10px; }
+
+.btn {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--vga-white);
+  background: var(--vga-blue);
+  border: 2px solid var(--vga-lgray);
+  padding: 12px 16px;
+  cursor: pointer;
+  text-align: left;
+  min-height: 48px; /* touch target */
+}
+.btn:active { background: var(--vga-lblue); }
+.btn.wide { width: 100%; text-align: center; }
+.btn.danger { background: var(--vga-red); }
+.btn.plain { background: var(--vga-black); border-color: var(--vga-dgray); }
+
+.text-block p { margin-bottom: 10px; line-height: 1.5; }
+
+/* Name inputs */
+#name-inputs { display: flex; flex-direction: column; gap: 8px; }
+#name-inputs label { color: var(--vga-dgray); font-size: 0.8rem; }
+#name-inputs input {
+  font: inherit;
+  width: 100%;
+  background: var(--vga-black);
+  color: var(--vga-lgreen);
+  border: 2px solid var(--vga-dgray);
+  padding: 10px;
+  caret-color: var(--vga-lgreen);
+}
+
+/* Store */
+.store-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--vga-dgray);
+  padding: 8px 0;
+}
+.store-item .name { color: var(--vga-white); }
+.store-item .price { color: var(--vga-yellow); font-size: 0.85rem; }
+.store-item .qty { color: var(--vga-lgreen); min-width: 3.5ch; text-align: center; }
+.store-item button {
+  font: inherit; color: var(--vga-white); background: var(--vga-dgray);
+  border: 2px solid var(--vga-lgray); width: 44px; height: 44px; cursor: pointer;
+}
+.store-total { display: flex; justify-content: space-between; color: var(--vga-white); }
+.store-total b { color: var(--vga-yellow); }
+
+/* Travel */
+.status-panel {
+  border: 2px solid var(--vga-lgray);
+  padding: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 12px;
+  font-size: 0.9rem;
+}
+.status-panel .k { color: var(--vga-dgray); }
+.status-panel .v { color: var(--vga-lgreen); text-align: right; }
+
+.travel-actions { display: flex; flex-direction: column; gap: 8px; }
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.action-grid .btn { text-align: center; padding: 10px 4px; font-size: 0.85rem; }
+
+.message-box {
+  border: 4px double var(--vga-yellow);
+  background: var(--vga-black);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--vga-white);
+  line-height: 1.45;
+}
+.message-box .death { color: var(--vga-lred); }
+
+.submenu {
+  border: 2px solid var(--vga-lgray);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--vga-black);
+}
+.submenu h3 { color: var(--vga-white); font-size: 1rem; }
+.submenu table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.submenu td { padding: 4px 0; }
+.submenu td:last-child { text-align: right; color: var(--vga-lgreen); }
+.map-row { display: flex; justify-content: space-between; font-size: 0.9rem; padding: 3px 0; }
+.map-row.here { color: var(--vga-yellow); }
+.map-row.past { color: var(--vga-dgray); }
+
+/* Hunt */
+#screen-hunt { gap: 8px; }
+.hunt-hud {
+  display: flex; justify-content: space-between;
+  color: var(--vga-white); font-size: 0.95rem;
+  border: 2px solid var(--vga-lgray); padding: 8px;
+}
+#hunt-canvas { flex: 1; min-height: 0; cursor: crosshair; }
+
+/* Tombstone */
+.tombstone {
+  margin: 0 auto;
+  width: min(280px, 90%);
+  background: var(--vga-lgray);
+  color: var(--vga-black);
+  text-align: center;
+  padding: 24px 12px 40px;
+  border-radius: 130px 130px 0 0;
+  border: 4px solid var(--vga-dgray);
+}
+.tombstone-top { letter-spacing: 6px; margin-bottom: 12px; }
+#tombstone-text { white-space: pre-line; }
+
+/* Scores */
+.score-list { list-style-position: inside; display: flex; flex-direction: column; gap: 6px; }
+.score-list li b { color: var(--vga-yellow); }
+.score-table { width: 100%; border-collapse: collapse; }
+.score-table td { padding: 4px 2px; border-bottom: 1px solid var(--vga-dgray); }
+.score-table td:last-child { text-align: right; color: var(--vga-lgreen); }
+.score-table tr.total td { color: var(--vga-yellow); border-top: 2px solid var(--vga-lgray); }
+
+@media (min-width: 480px) {
+  .screen { padding: 16px; }
+  h1 { font-size: 2.2rem; }
+}

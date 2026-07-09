@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#000000">
+<title>The Oregon Trail</title>
+<link rel="stylesheet" href="css/vga.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23000'/><rect x='2' y='6' width='9' height='5' fill='%23fff'/><circle cx='4' cy='12' r='2' fill='%23a05a2c'/><circle cx='9' cy='12' r='2' fill='%23a05a2c'/></svg>">
+</head>
+<body>
+<main id="app">
+
+  <!-- TITLE -->
+  <section class="screen" id="screen-title">
+    <div class="vga-frame">
+      <canvas id="title-canvas" width="320" height="120"></canvas>
+      <h1>THE OREGON TRAIL</h1>
+      <p class="subtitle">A from-scratch tribute to the MECC classic (1990 VGA edition)</p>
+      <div class="menu">
+        <button class="btn" id="btn-new-game">Travel the trail</button>
+        <button class="btn" id="btn-learn">Learn about the trail</button>
+        <button class="btn" id="btn-scores">See the Oregon Top Ten</button>
+      </div>
+      <p class="footnote">You may: tap, click, or use Enter</p>
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section class="screen hidden" id="screen-learn">
+    <div class="vga-frame">
+      <h2>About the Trail</h2>
+      <div class="text-block">
+        <p>In 1848, thousands of emigrants set out from Independence, Missouri
+        on a 2,000-mile journey to Oregon's Willamette Valley.</p>
+        <p>You will lead a party of five. Buy supplies wisely, keep a steady
+        pace, ford the rivers with care, and hunt when food runs low.</p>
+        <p>Choose the farmer for the greatest challenge — and the greatest
+        honor at the end of the trail.</p>
+      </div>
+      <button class="btn" data-goto="title">Back</button>
+    </div>
+  </section>
+
+  <!-- HIGH SCORES -->
+  <section class="screen hidden" id="screen-scores">
+    <div class="vga-frame">
+      <h2>The Oregon Top Ten</h2>
+      <ol id="score-list" class="score-list"></ol>
+      <button class="btn" data-goto="title">Back</button>
+    </div>
+  </section>
+
+  <!-- SETUP -->
+  <section class="screen hidden" id="screen-setup">
+    <div class="vga-frame">
+      <h2>Many kinds of people made the trip to Oregon.</h2>
+      <p>You may:</p>
+      <div class="menu" id="occupation-list"></div>
+    </div>
+  </section>
+
+  <section class="screen hidden" id="screen-names">
+    <div class="vga-frame">
+      <h2>What is the first name of the wagon leader?</h2>
+      <div id="name-inputs"></div>
+      <button class="btn" id="btn-names-done">Continue</button>
+    </div>
+  </section>
+
+  <section class="screen hidden" id="screen-month">
+    <div class="vga-frame">
+      <h2>It is 1848. When do you want to leave Independence?</h2>
+      <div class="menu" id="month-list"></div>
+      <p class="hint">Leave too early and there's no grass for the oxen;
+      too late and snow will catch you in the mountains. April or May is wise.</p>
+    </div>
+  </section>
+
+  <!-- STORE -->
+  <section class="screen hidden" id="screen-store">
+    <div class="vga-frame">
+      <h2 id="store-title">Matt's General Store</h2>
+      <p id="store-hint" class="hint"></p>
+      <div id="store-items"></div>
+      <div class="store-total">
+        <span>Total bill: <b id="store-bill">$0.00</b></span>
+        <span>You have: <b id="store-cash">$0.00</b></span>
+      </div>
+      <button class="btn" id="btn-store-done">Leave the store</button>
+    </div>
+  </section>
+
+  <!-- TRAVEL -->
+  <section class="screen hidden" id="screen-travel">
+    <canvas id="travel-canvas" width="320" height="120"></canvas>
+    <div class="status-panel" id="status-panel"></div>
+    <div class="message-box hidden" id="message-box">
+      <div id="message-text"></div>
+      <button class="btn" id="btn-message-ok">Continue</button>
+    </div>
+    <div class="travel-actions" id="travel-actions">
+      <button class="btn wide" id="btn-continue">Continue on trail</button>
+      <div class="action-grid">
+        <button class="btn" data-action="supplies">Supplies</button>
+        <button class="btn" data-action="map">Map</button>
+        <button class="btn" data-action="pace">Pace</button>
+        <button class="btn" data-action="rations">Rations</button>
+        <button class="btn" data-action="rest">Rest</button>
+        <button class="btn" data-action="trade">Trade</button>
+        <button class="btn" data-action="hunt">Hunt</button>
+        <button class="btn" data-action="buy" id="btn-buy">Buy supplies</button>
+      </div>
+    </div>
+    <div class="submenu hidden" id="submenu"></div>
+  </section>
+
+  <!-- HUNT -->
+  <section class="screen hidden" id="screen-hunt">
+    <div class="hunt-hud" id="hunt-hud"></div>
+    <canvas id="hunt-canvas" width="480" height="300"></canvas>
+    <button class="btn wide" id="btn-hunt-done">Return to wagon</button>
+  </section>
+
+  <!-- GAME OVER -->
+  <section class="screen hidden" id="screen-gameover">
+    <div class="vga-frame">
+      <div class="tombstone">
+        <div class="tombstone-top">R I P</div>
+        <div id="tombstone-text"></div>
+      </div>
+      <p id="gameover-text" class="center"></p>
+      <button class="btn" id="btn-gameover-done">Return to the start</button>
+    </div>
+  </section>
+
+  <!-- WIN -->
+  <section class="screen hidden" id="screen-win">
+    <div class="vga-frame">
+      <h2>Congratulations! You have made it to Oregon!</h2>
+      <p class="center">You arrive in the beautiful Willamette Valley.</p>
+      <table class="score-table" id="win-score"></table>
+      <button class="btn" id="btn-win-done">Enter the Top Ten</button>
+    </div>
+  </section>
+
+</main>
+<script type="module" src="js/ui.js"></script>
+</body>
+</html>

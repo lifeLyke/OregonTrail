@@ -1,0 +1,16 @@
+{
+  "name": "The Oregon Trail",
+  "short_name": "Oregon Trail",
+  "description": "A from-scratch web tribute to the classic MECC Oregon Trail (1990 VGA edition).",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23000'/><rect x='8' y='24' width='36' height='20' fill='%23aa5500'/><path d='M8 24 a18 13 0 0 1 36 0 z' fill='%23fff'/><circle cx='16' cy='48' r='8' fill='none' stroke='%23553300' stroke-width='4'/><circle cx='36' cy='48' r='8' fill='none' stroke='%23553300' stroke-width='4'/></svg>",
+      "sizes": "64x64",
+      "type": "image/svg+xml"
+    }
+  ]
+}
